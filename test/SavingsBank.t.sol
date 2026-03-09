@@ -7,6 +7,9 @@ import {SavingsBank} from "../src/SavingsBank.sol";
 /// @title SavingsBankTest
 /// @notice Full test suite for the SavingsBank contract
 contract SavingsBankTest is Test {
+    event Deposit(address indexed user, uint256 amount);
+    event Withdrawal(address indexed user, uint256 amount);
+    event EmergencyWithdraw(address indexed owner, uint256 amount);
     SavingsBank public bank;
 
     // Test actors
@@ -58,7 +61,7 @@ contract SavingsBankTest is Test {
         uint256 depositAmount = 0.5 ether;
 
         vm.expectEmit(true, false, false, true);
-        emit SavingsBank.Deposit(alice, depositAmount);
+        emit Deposit(alice, depositAmount);
 
         vm.prank(alice);
         bank.deposit{value: depositAmount}();
@@ -135,7 +138,7 @@ contract SavingsBankTest is Test {
         bank.deposit{value: 2 ether}();
 
         vm.expectEmit(true, false, false, true);
-        emit SavingsBank.Withdrawal(alice, 1 ether);
+        emit Withdrawal(alice, 1 ether);
 
         vm.prank(alice);
         bank.withdraw(1 ether);
@@ -359,7 +362,7 @@ contract SavingsBankTest is Test {
         uint256 ownerBefore = owner.balance;
 
         vm.expectEmit(true, false, false, true);
-        emit SavingsBank.EmergencyWithdraw(owner, 3 ether);
+        emit EmergencyWithdraw(owner, 3 ether);
 
         vm.prank(owner);
         bank.emergencyWithdraw();
